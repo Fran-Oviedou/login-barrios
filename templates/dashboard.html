@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div>
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px;">
+        <h1 style="margin-bottom: 10px;">¡Bienvenido, {{ user.username }}! 🎉</h1>
+        <p style="opacity: 0.9;">Este es tu dashboard</p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+        <h3 style="color: #333; margin-bottom: 10px;">Informacion de cuenta</h3>
+        <p style="color: #666;"><strong>Usuario:</strong> {{ user.username }}</p>
+        <p style="color: #666;"><strong>Email:</strong> {{ user.email }}</p>
+        <p style="color: #666;"><strong>ID:</strong> #{{ user.id }}</p>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <h2 style="color: #333; margin-bottom: 20px;">Tus Notas</h2>
+        
+        {% if notes %}
+            <div style="display: grid; gap: 15px;">
+                {% for note in notes %}
+                    <div style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">{{ note.title }}</h3>
+                        <p style="color: #666; line-height: 1.6;">{{ note.content }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+                <p style="color: #666; font-size: 18px;">No tenes notas todavia</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 40px; text-align: center;">
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Cerrar sesion
+        </a>
+    </div>
+</div>
+{% endblock %}
